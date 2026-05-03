@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Create Invoice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/add-patient.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <style>
+        /* تنسيق إضافي لسطور الخدمات جوا الفاتورة */
+        .service-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .service-row input {
+            margin-bottom: 0 !important;
+        }
+
+        .remove-btn {
+            background: #ef4444;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .add-service-btn {
+            background: #10b981;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .total-box {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px dashed #cbd5e1;
+            text-align: right;
+        }
+
+        .total-box h3 {
+            color: #0f172a;
+            margin-bottom: 5px;
+            font-size: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2 class="logo">Hospital</h2>
+        <a href="../dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="../patients/patients.html"><i class="fa-solid fa-user icon-patient"></i> Patients</a>
+        <a href="../doctors/doctors.html"><i class="fa-solid fa-user-doctor icon-doctor"></i> Doctors</a>
+        <a href="../appointments/appointments.html"><i class="fa-solid fa-calendar-check icon-appointment"></i>
+            Appointments</a>
+        <a href="billing.html" class="active"><i class="fa-solid fa-credit-card icon-billing"></i> Billing</a>
+        <a href="../pharmacy/pharmacy.html"><i class="fa-solid fa-pills icon-pharmacy"></i> Pharmacy</a>
+        <a href="../laboratory/laboratory.html"><i class="fa-solid fa-flask icon-lab"></i> Laboratory</a>
+        <a href="../operations/operations.html"><i class="fa-solid fa-bed-pulse icon-operation"></i> Operations</a>
+    </div>
+
+    <div class="main">
+        <div class="page-header">
+            <h2 id="pageTitle">Create New Invoice</h2>
+            <button class="back-btn" onclick="window.location.href='billing.html'">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+        </div>
+
+        <div class="form-container">
+            <div class="form-grid">
+
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Select Appointment</label>
+                    <select id="appointmentSelect" onchange="loadAppointmentData()">
+                        <option value="">-- Loading Appointments... --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Patient Name</label>
+                    <input type="text" id="patientName" readonly style="background: #f1f5f9;">
+                </div>
+
+                <div class="form-group">
+                    <label>Doctor Name</label>
+                    <input type="text" id="doctorName" readonly style="background: #f1f5f9;">
+                </div>
+
+                <div class="form-group">
+                    <label>Consultation Fee (EGP)</label>
+                    <input type="number" id="consultationFee" value="0" readonly style="background: #f1f5f9;"
+                        oninput="calculateTotal()">
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="invoiceStatus">
+                        <option value="Paid">Paid (تم الدفع كاش)</option>
+                        <option value="Unpaid">Unpaid (آجل / لم يتم الدفع)</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <hr style="border: 1px solid #eee; margin: 20px 0;">
+            <h3 style="margin-bottom: 15px; color: #333;">Additional Services (Optional)</h3>
+            <div id="servicesContainer">
+            </div>
+            <button class="add-service-btn" onclick="addServiceRow()"><i class="fa-solid fa-plus"></i> Add
+                Service</button>
+
+            <hr style="border: 1px solid #eee; margin: 20px 0;">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Discount (EGP)</label>
+                    <input type="number" id="discount" value="0" oninput="calculateTotal()">
+                </div>
+                <div class="form-group">
+                    <label>Tax (%)</label>
+                    <input type="number" id="tax" value="0" oninput="calculateTotal()">
+                </div>
+            </div>
+
+            <div class="total-box">
+                <p style="color: #64748b; font-weight: bold;">Grand Total</p>
+                <h3 id="grandTotalDisplay">0.00 EGP</h3>
+            </div>
+
+            <button class="save-btn" onclick="saveInvoice()" style="margin-top: 20px;">
+                <i class="fa-solid fa-file-invoice-dollar"></i> Generate Invoice
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/add-invoice.js"></script>
+
+</body>
+
+</html>

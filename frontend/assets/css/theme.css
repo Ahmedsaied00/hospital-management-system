@@ -1,0 +1,381 @@
+:root {
+
+    --primary: #4f46e5;
+    --secondary: #6366f1;
+    --dark: #1e293b;
+    --sidebar: #0f172a;
+    --background: #f1f5f9;
+    --card: white;
+    --text: #334155;
+
+}
+
+
+body {
+
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+
+    background: #f1f5f9;
+
+}
+
+.navbar {
+
+    height: 60px;
+    background: var(--card);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+
+}
+
+
+
+.sidebar {
+
+    width: 240px;
+    height: 100vh;
+
+    background: var(--sidebar);
+
+    position: fixed;
+
+    color: white;
+
+}
+
+.main {
+
+    margin-left: 240px;
+
+    padding: 30px;
+
+}
+
+.card {
+
+    background: var(--card);
+
+    padding: 25px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: white;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+th {
+
+    background: #4f46e5;
+
+    color: white;
+
+    padding: 15px;
+
+}
+
+td {
+
+    padding: 12px;
+
+    border-bottom: 1px solid #eee;
+
+}
+
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.sidebar a i {
+    width: 22px;
+    text-align: center;
+}
+
+.sidebar a:hover {
+    background: #1e293b;
+}
+
+.sidebar a.active {
+    background: #1e293b;
+    color: #ffffff;
+    border-left: 4px solid #3b82f6;
+}
+
+/* ================= GLOBAL DARK MODE ================= */
+html.dark,
+body.dark {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+}
+
+body.dark .main {
+    background: #0f172a !important;
+}
+
+/* الكروت والنافبار في كل الصفحات */
+body.dark .navbar,
+body.dark .card,
+body.dark .chart-box,
+body.dark .form-container,
+body.dark .pharmacy-cards .phar-card,
+body.dark .lab-cards .lab-card,
+body.dark .op-cards .op-card {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border: 1px solid #334155 !important;
+}
+
+/* الجداول في الدارك مود */
+body.dark table {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+}
+
+body.dark th {
+    background: #334155 !important;
+    color: #cbd5e1 !important;
+    border-bottom: 1px solid #475569 !important;
+}
+
+body.dark td {
+    border-bottom: 1px solid #334155 !important;
+}
+
+/* الحقول (Inputs & Selects) */
+body.dark input,
+body.dark select,
+body.dark textarea {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    border: 1px solid #334155 !important;
+}
+
+body.dark input:focus,
+body.dark select:focus {
+    background: #1e293b !important;
+    border-color: #3b82f6 !important;
+}
+
+/* ================= FORCE WHITE TABLES IN DARK MODE ================= */
+/* نجبر كل الجداول جوه الـ main في الوضع الليلي تكون بيضاء */
+body.dark .main table {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+    /* لون النص أسود غامق للوضوح */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, .05) !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+}
+
+/* نجبر رأس الجدول (Header) يكون رمادي فاتح ونص غامق */
+body.dark .main th {
+    background-color: #f1f5f9 !important;
+    color: #1e293b !important;
+    font-weight: 600 !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+}
+
+/* نجبر صفوف الجدول (Body Rows) تكون بيضاء ونص أسود */
+body.dark .main tbody tr {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+/* نجبر أي نصوص قوية (strong) جوه الخلايا تكون سوداء */
+body.dark .main td strong {
+    color: #1e293b !important;
+}
+
+/* تعديل خلفية حقول البحث والفلترة في الـ Top Bar لتطابق الخلفية البيضاء */
+body.dark .main .top-bar {
+    background: #f8fafc !important;
+    padding: 15px !important;
+    border-radius: 8px !important;
+    margin-bottom: 20px !important;
+}
+
+body.dark .main .top-bar input,
+body.dark .main .top-bar select {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+    border-color: #e2e8f0 !important;
+}
+
+/* ================= FORCE WHITE CARDS IN DARK MODE ================= */
+/* نجبر الكروت العلوية في الصيدلية والمعمل والعمليات إنها تكون بيضاء */
+body.dark .pharmacy-cards .phar-card,
+body.dark .lab-cards .lab-card,
+body.dark .op-cards .op-card {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, .05) !important;
+}
+
+/* نجبر النصوص والأرقام جوه الكروت دي إنها تكون غامقة وواضحة */
+body.dark .pharmacy-cards .phar-card h4,
+body.dark .pharmacy-cards .phar-card p,
+body.dark .pharmacy-cards .phar-info h4,
+body.dark .pharmacy-cards .phar-info p,
+body.dark .lab-cards .lab-card h4,
+body.dark .lab-cards .lab-card p,
+body.dark .lab-cards .lab-info h4,
+body.dark .lab-cards .lab-info p,
+body.dark .op-cards .op-card h4,
+body.dark .op-cards .op-card p,
+body.dark .op-cards .op-info h4,
+body.dark .op-cards .op-info p {
+    color: #1e293b !important;
+}
+
+/* ================= شكل قائمة الإشعارات ================= */
+.notification {
+    position: relative;
+    cursor: pointer;
+}
+
+/* شكل الدرج نفسه */
+.notif-dropdown {
+    position: absolute;
+    top: 45px;
+    right: -10px;
+    width: 300px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    display: none;
+    /* مخفية في البداية ومش هتظهر غير لما ندوس */
+    z-index: 1000;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    cursor: default;
+}
+
+/* عنوان القائمة من فوق */
+.notif-header {
+    background: #f8fafc;
+    padding: 12px 15px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #1e293b;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* شكل الإشعار الواحد من جوه */
+.notif-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    border-bottom: 1px solid #f1f5f9;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.notif-item:hover {
+    background: #f8fafc;
+}
+
+.notif-text {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.4;
+}
+
+/* ================= MODERN NOTIFICATIONS DROPDOWN ================= */
+.notification {
+    position: relative !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.notif-dropdown {
+    position: absolute;
+    top: 130%;
+    /* بتنزل تحت الجرس بالظبط */
+    right: -5px;
+    width: 260px;
+    /* صغرنا حجمها عشان تبقى سمبل */
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    /* ظل ناعم جداً */
+    display: none;
+    /* مخفية دايماً لحد ما تدوسي */
+    z-index: 9999;
+    /* عشان تظهر فوق أي حاجة في الشاشة */
+    border: 1px solid #f1f5f9;
+    cursor: default;
+}
+
+.notif-header {
+    padding: 12px 16px;
+    font-weight: 600;
+    font-size: 13px;
+    color: #1e293b;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.notif-body {
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f8fafc;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.notif-item:last-child {
+    border-bottom: none;
+}
+
+.notif-item:hover {
+    background: #f8fafc;
+}
+
+.notif-text {
+    font-size: 12px;
+    /* خط أصغر وأرقى */
+    color: #475569;
+    line-height: 1.5;
+}
+
+.sidebar a i.icon-ambulance {
+    color: #f97316 !important;
+}
+
+/* برتقالي غامق للإسعاف */

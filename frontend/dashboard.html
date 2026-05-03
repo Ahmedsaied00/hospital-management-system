@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hospital Dashboard</title>
+    <script src="assets/js/auth.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="sidebar">
+        <h2 class="logo">Hospital</h2>
+
+        <a href="dashboard.html" data-page="dashboard" class="active">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <a href="patients/patients.html" data-page="patients">
+            <i class="fa-solid fa-user icon-patient"></i>
+            Patients
+        </a>
+
+        <a href="doctors/doctors.html" data-page="doctors">
+            <i class="fa-solid fa-user-doctor icon-doctor"></i>
+            Doctors
+        </a>
+
+        <a href="appointments/appointments.html" data-page="appointments">
+            <i class="fa-solid fa-calendar-check icon-appointment"></i>
+            Appointment
+        </a>
+
+        <a href="billing/billing.html" data-page="billing">
+            <i class="fa-solid fa-credit-card icon-billing"></i>
+            Billing
+        </a>
+
+        <a href="pharmacy/pharmacy.html" data-page="pharmacy">
+            <i class="fa-solid fa-pills icon-pharmacy"></i>
+            Pharmacy
+        </a>
+
+        <a href="laboratory/laboratory.html" data-page="laboratory">
+            <i class="fa-solid fa-flask icon-lab"></i>
+            Laboratory
+        </a>
+
+        <a href="operations/operations.html" data-page="operations">
+            <i class="fa-solid fa-bed-pulse icon-operation"></i>
+            Operations
+            <a href="bloodbank/bloodbank.html">
+                <i class="fa-solid fa-droplet icon-blood"></i> Blood Bank
+            </a>
+            <a href="ambulance/ambulance.html" class=""><i class="fa-solid fa-truck-medical icon-ambulance"></i>
+                Ambulance</a>
+            <a href="equipment/equipment.html"><i class="fa-solid fa-screwdriver-wrench icon-equipment"></i>
+                Maintenance</a>
+            <a href="er/er.html"><i class="fa-solid fa-truck-fast icon-er"></i> ER Queue</a>
+
+    </div>
+
+    <div class="main">
+
+        <div class="navbar">
+            <h3>Dashboard</h3>
+
+            <div class="nav-right">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search here...">
+                </div>
+
+                <div class="nav-icons">
+                    <button id="darkModeToggle" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+                    <div class="notification icon-btn">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                </div>
+
+                <div class="profile-area">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile"
+                        class="profile-img">
+                    <div class="user-info">
+                        <span id="loggedUserName" class="user-name"></span>
+                        <span id="loggedUserRole" class="user-role"></span>
+                    </div>
+                </div>
+
+                <button onclick="logout()" class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <i class="fa-solid fa-user"></i>
+                <h3>Total Patients</h3>
+                <h1 id="countPatients">0</h1>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-user-doctor"></i>
+                <h3>Total Doctors</h3>
+                <h1 id="countDoctors">0</h1>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-calendar-check"></i>
+                <h3>Appointments</h3>
+                <h1 id="countAppointments">0</h1>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-dollar-sign"></i>
+                <h3>Revenue</h3>
+                <h1 id="totalRevenue">$0</h1>
+            </div>
+        </div>
+
+        <div class="charts">
+            <div class="chart-box">
+                <h3>Patients Statistics</h3>
+                <canvas id="patientsChart"></canvas>
+            </div>
+
+            <div class="chart-box">
+                <h3>Revenue Statistics</h3>
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+    <script src="assets/js/theme.js"></script>
+
+    <script src="assets/js/dashboard.js"></script>
+
+
+</body>
+
+</html>

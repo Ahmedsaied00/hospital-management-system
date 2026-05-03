@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Patients</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <h2 class="logo">Hospital</h2>
+
+        <a href="../dashboard.html">
+            <i class="fa-solid fa-house"></i> Dashboard
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-user icon-patient"></i> Patients
+        </a>
+
+        <a href="../doctors/doctors.html">
+            <i class="fa-solid fa-user-doctor icon-doctor"></i> Doctors
+        </a>
+
+        <a href="../appointments/appointments.html">
+            <i class="fa-solid fa-calendar-check icon-appointment"></i> Appointments
+        </a>
+
+        <a href="../billing/billing.html">
+            <i class="fa-solid fa-credit-card icon-billing"></i> Billing
+        </a>
+
+        <a href="../pharmacy/pharmacy.html">
+            <i class="fa-solid fa-pills icon-pharmacy"></i> Pharmacy
+        </a>
+
+        <a href="../laboratory/laboratory.html">
+            <i class="fa-solid fa-flask icon-lab"></i> Laboratory
+        </a>
+
+    </div>
+
+    <div class="main">
+
+        <div class="navbar">
+
+            <h3>Patients Management</h3>
+
+        </div>
+
+        <br>
+
+        <div class="top-bar">
+
+            <button class="add-btn" onclick="openForm()">Add Patient</button>
+            <input type="text" id="search" placeholder="Search patient..." onkeyup="searchPatient()">
+
+        </div>
+
+        <br>
+
+        <table id="patientsTable">
+
+            <tr>
+
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Phone</th>
+                <th>Actions</th>
+
+            </tr>
+
+            <tr>
+
+                <td>1</td>
+                <td>Ahmed Ali</td>
+                <td>30</td>
+                <td>010000000</td>
+
+                <td>
+
+                    <button class="edit" onclick="editPatient(this)">Edit</button>
+
+                    <button class="delete" onclick="deletePatient(this)">Delete</button>
+
+                </td>
+
+            </tr>
+
+        </table>
+    </div>
+
+
+
+
+    <div class="popup" id="patientForm">
+
+        <div class="form-box">
+
+            <h2>Add Patient</h2>
+
+            <input type="text" id="name" placeholder="Patient Name">
+
+            <input type="number" id="age" placeholder="Age">
+
+            <input type="text" id="phone" placeholder="Phone">
+
+            <br><br>
+
+            <button class="save" onclick="savePatient()">Save</button>
+
+            <button class="close" onclick="closeForm()">Close</button>
+
+        </div>
+
+    </div>
+    <script src="../assets/js/patients.js"></script>
+
+</body>
+
+</html>

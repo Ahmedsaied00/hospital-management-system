@@ -1,0 +1,85 @@
+/* كروت إحصائيات الصيدلية */
+.pharmacy-cards {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.phar-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid;
+}
+
+.phar-card.total {
+    border-color: #3b82f6;
+}
+
+.phar-card.alert {
+    border-color: #f59e0b;
+}
+
+.phar-icon {
+    font-size: 28px;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.total .phar-icon {
+    background: #eff6ff;
+    color: #3b82f6;
+}
+
+.alert .phar-icon {
+    background: #fef3c7;
+    color: #f59e0b;
+}
+
+.phar-info h4 {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.phar-info p {
+    margin: 5px 0 0;
+    font-size: 22px;
+    font-weight: bold;
+    color: #1e293b;
+}
+
+/* باجات حالة الدواء */
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.status-instock {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+/* أخضر */
+.status-lowstock {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+/* أصفر */
+.status-expired {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* أحمر */

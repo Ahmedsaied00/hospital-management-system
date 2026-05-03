@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Patient Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <style>
+        /* تصميم الكارت بتاع عرض البيانات */
+        .details-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            max-width: 600px;
+            margin-top: 20px;
+        }
+
+        .details-card p {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .details-card p:last-child {
+            border-bottom: none;
+        }
+
+        .details-card strong {
+            color: #1a1a1a;
+            display: inline-block;
+            width: 150px;
+            /* عشان العناوين كلها تبقى تحت بعض بخط مستقيم */
+        }
+
+        .back-btn {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2 class="logo">Hospital</h2>
+        <a href="../dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="patients.html" class="active"><i class="fa-solid fa-user icon-patient"></i> Patients</a>
+        <a href="../doctors/doctors.html"><i class="fa-solid fa-user-doctor icon-doctor"></i> Doctors</a>
+        <a href="../appointments/appointments.html"><i class="fa-solid fa-calendar-check icon-appointment"></i>
+            Appointments</a>
+    </div>
+
+    <div class="main">
+        <div class="page-header" style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>Patient Details</h2>
+            <button class="back-btn" onclick="window.location.href='patients.html'">
+                <i class="fa-solid fa-arrow-left"></i> Back to Patients
+            </button>
+        </div>
+
+        <div class="details-card">
+            <p><strong>Name:</strong> <span id="v-name"></span></p>
+            <p><strong>Age:</strong> <span id="v-age"></span></p>
+            <p><strong>Gender:</strong> <span id="v-gender"></span></p>
+            <p><strong>National ID:</strong> <span id="v-nid"></span></p>
+            <p><strong>Blood Type:</strong> <span id="v-blood"></span></p>
+            <p><strong>Phone:</strong> <span id="v-phone"></span></p>
+            <p><strong>Address:</strong> <span id="v-address"></span></p>
+            <p><strong>Governorate:</strong> <span id="v-gov"></span></p>
+            <p><strong>File Number:</strong> <span id="v-file"></span></p>
+            <p><strong>Registered:</strong> <span id="v-date"></span></p>
+        </div>
+    </div>
+
+    <script src="../assets/js/view-patient.js"></script>
+
+</body>
+
+</html>

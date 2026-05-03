@@ -1,0 +1,65 @@
+/* ألوان الأيقونات وحالات كروت الدم */
+.blood-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.blood-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    border: 1px solid #f1f5f9;
+    transition: transform 0.3s ease;
+}
+
+.blood-card:hover {
+    transform: translateY(-5px);
+}
+
+.blood-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
+
+/* الألوان اللي كانت مفقودة */
+.icon-red {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.icon-green {
+    background: #dcfce7;
+    color: #22c55e;
+}
+
+.icon-yellow {
+    background: #fef3c7;
+    color: #f59e0b;
+}
+
+.blood-badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    color: white;
+    background: #ef4444;
+    display: inline-block;
+}
+
+/* دعم الدارك مود للقسم الجديد */
+body.dark .blood-card {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: white;
+}

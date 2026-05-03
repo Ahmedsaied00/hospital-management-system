@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Blood Bank Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/bloodbank.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/auth.js"></script>
+
+
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2 class="logo">Hospital</h2>
+        <a href="../dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="../patients/patients.html"><i class="fa-solid fa-user icon-patient"></i> Patients</a>
+        <a href="../doctors/doctors.html"><i class="fa-solid fa-user-doctor icon-doctor"></i> Doctors</a>
+        <a href="../appointments/appointments.html"><i class="fa-solid fa-calendar-check icon-appointment"></i>
+            Appointments</a>
+        <a href="../billing/add-invoice.html"><i class="fa-solid fa-credit-card icon-billing"></i> Billing</a>
+        <a href="../pharmacy/pharmacy.html"><i class="fa-solid fa-pills icon-pharmacy"></i> Pharmacy</a>
+        <a href="../laboratory/laboratory.html"><i class="fa-solid fa-flask icon-lab"></i> Laboratory</a>
+        <a href="../operations/operations.html"><i class="fa-solid fa-bed-pulse icon-operation"></i> Operations</a>
+        <a href="#" class="active"><i class="fa-solid fa-droplet icon-blood"></i> Blood Bank</a>
+        <a href="../ambulance/ambulance.html" class=""><i class="fa-solid fa-truck-medical icon-ambulance"></i>
+            Ambulance</a>
+        <a href="../equipment/equipment.html"><i class="fa-solid fa-screwdriver-wrench icon-equipment"></i>
+            Maintenance</a>
+        <a href="../er/er.html"><i class="fa-solid fa-truck-fast icon-er"></i> ER Queue</a>
+    </div>
+
+    <div class="main">
+        <div class="navbar">
+            <h3>Blood Bank Inventory 🩸</h3>
+            <div class="nav-right">
+                <div class="notification icon-btn">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+
+                <button id="darkModeToggle" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+                <div class="profile-area">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="profile-img">
+                    <div class="user-info">
+                        <span id="loggedUserName" class="user-name">Admin</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="blood-cards">
+            <div class="blood-card">
+                <div class="blood-icon icon-red"><i class="fa-solid fa-droplet"></i></div>
+                <div>
+                    <h4 style="font-size: 13px; color: #64748b;">Total Bags</h4>
+                    <h2 id="totalBags">0</h2>
+                </div>
+            </div>
+            <div class="blood-card">
+                <div class="blood-icon icon-green"><i class="fa-solid fa-circle-check"></i></div>
+                <div>
+                    <h4 style="font-size: 13px; color: #64748b;">Available Safe</h4>
+                    <h2 id="availableBags">0</h2>
+                </div>
+            </div>
+            <div class="blood-card">
+                <div class="blood-icon icon-yellow"><i class="fa-solid fa-clock"></i></div>
+                <div>
+                    <h4 style="font-size: 13px; color: #64748b;">Inventory Status</h4>
+                    <h2 id="inventoryStatus">--</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="top-bar"
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <button class="add-btn" onclick="addNewDonation()"
+                style="background: #ef4444; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                <i class="fa-solid fa-plus"></i> Add New Donation
+            </button>
+            <input type="text" id="searchInput" placeholder="Search by Blood Type or Donor..."
+                style="padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; width: 280px; outline: none;">
+        </div>
+
+        <table id="bloodTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Blood Type</th>
+                    <th>Donor Name</th>
+                    <th>Quantity</th>
+                    <th>Donation Date</th>
+                    <th>Expiry Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/bloodbank.js"></script>
+</body>
+
+</html>

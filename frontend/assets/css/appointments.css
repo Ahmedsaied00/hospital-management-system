@@ -1,0 +1,45 @@
+/* تنسيق الباجات (Status Badges) */
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-block;
+    /* السطر ده مهم جداً عشان يمنعها تطير بره الجدول */
+}
+
+/* أصفر */
+.status-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+/* أزرق */
+.status-confirmed {
+    background-color: #e0f2fe;
+    color: #075985;
+}
+
+/* أخضر */
+.status-completed {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+/* أحمر */
+.status-cancelled {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* تنسيق إضافي لخلية الوقت */
+.app-time-cell {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.app-time-cell i {
+    margin-right: 5px;
+    color: #3b82f6;
+}

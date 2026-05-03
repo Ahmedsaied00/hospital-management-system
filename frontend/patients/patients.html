@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Patients</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/patients.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/auth.js"></script>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2 class="logo">Hospital</h2>
+        <a href="../dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="#" class="active"><i class="fa-solid fa-user icon-patient"></i> Patients</a>
+        <a href="../doctors/doctors.html"><i class="fa-solid fa-user-doctor icon-doctor"></i> Doctors</a>
+        <a href="../appointments/appointments.html"><i class="fa-solid fa-calendar-check icon-appointment"></i>
+            Appointments</a>
+        <a href="../billing/billing.html"><i class="fa-solid fa-credit-card icon-billing"></i> Billing</a>
+        <a href="../pharmacy/pharmacy.html"><i class="fa-solid fa-pills icon-pharmacy"></i> Pharmacy</a>
+        <a href="../laboratory/laboratory.html"><i class="fa-solid fa-flask icon-lab"></i> Laboratory</a>
+        <a href="../operations/operations.html"><i class="fa-solid fa-bed-pulse icon-operation"></i> Operations</a>
+        <a href="../bloodbank/bloodbank.html" id="bloodLink">
+            <i class="fa-solid fa-droplet icon-blood"></i> Blood Bank
+        </a>
+        <a href="../ambulance/ambulance.html" class=""><i class="fa-solid fa-truck-medical icon-ambulance"></i>
+            Ambulance</a>
+        <a href="../equipment/equipment.html"><i class="fa-solid fa-screwdriver-wrench icon-equipment"></i>
+            Maintenance</a>
+        <a href="../er/er.html"><i class="fa-solid fa-truck-fast icon-er"></i> ER Queue</a>
+    </div>
+
+    <div class="main">
+        <div class="navbar">
+            <h3>Patients Management</h3>
+        </div>
+
+        <div class="top-bar">
+            <button class="add-btn" onclick="window.location.href='add-patient.html'">
+                <i class="fa-solid fa-plus"></i> Add Patient
+            </button>
+            <input type="text" id="searchInput" placeholder="Search by name or phone">
+        </div>
+
+        <table id="patientsTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>File No</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                    <th>Registered</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <div id="pagination" style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;"></div>
+
+        <div id="emptyState" style="display: none; text-align: center; margin-top: 60px;">
+            <i class="fa-solid fa-folder-open" style="font-size: 70px; color: #dcdcdc; margin-bottom: 15px;"></i>
+            <h3 style="color: #555; font-family: 'Poppins', sans-serif; margin-bottom: 5px;">No Patients Found</h3>
+            <p style="color: #888; font-size: 14px; margin-bottom: 20px;">The database is completely empty. Start by
+                adding a new patient.</p>
+            <button class="add-btn" onclick="window.location.href='add-patient.html'"
+                style="padding: 12px 25px; font-size: 15px;">
+                <i class="fa-solid fa-plus"></i> Add Your First Patient
+            </button>
+        </div>
+
+    </div>
+    <style>
+        /* تنسيق أزرار الـ Pagination */
+        #pagination button {
+            padding: 8px 15px;
+            border: 1px solid #007bff;
+            background-color: white;
+            color: #007bff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #pagination button:hover {
+            background-color: #007bff;
+            color: white;
+        }
+
+        #pagination button.active {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+
+        #pagination button:disabled {
+            border-color: #ccc;
+            color: #ccc;
+            cursor: not-allowed;
+            background-color: #f9f9f9;
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/patients.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Operations Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/patients.css">
+    <link rel="stylesheet" href="../assets/css/operations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/auth.js"></script>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2 class="logo">Hospital</h2>
+        <a href="../dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="../patients/patients.html"><i class="fa-solid fa-user icon-patient"></i> Patients</a>
+        <a href="../doctors/doctors.html"><i class="fa-solid fa-user-doctor icon-doctor"></i> Doctors</a>
+        <a href="../appointments/appointments.html"><i class="fa-solid fa-calendar-check icon-appointment"></i>
+            Appointments</a>
+        <a href="../billing/billing.html"><i class="fa-solid fa-credit-card icon-billing"></i> Billing</a>
+        <a href="../pharmacy/pharmacy.html"><i class="fa-solid fa-pills icon-pharmacy"></i> Pharmacy</a>
+        <a href="../laboratory/laboratory.html"><i class="fa-solid fa-flask icon-lab"></i> Laboratory</a>
+        <a href="#" class="active"><i class="fa-solid fa-bed-pulse icon-operation"></i> Operations</a>
+        <a href="../bloodbank/bloodbank.html" id="bloodLink">
+            <i class="fa-solid fa-droplet icon-blood"></i> Blood Bank
+        </a>
+        <a href="../ambulance/ambulance.html" class=""><i class="fa-solid fa-truck-medical icon-ambulance"></i>
+            Ambulance</a>
+        <a href="../equipment/equipment.html"><i class="fa-solid fa-screwdriver-wrench icon-equipment"></i>
+            Maintenance</a>
+        <a href="../er/er.html"><i class="fa-solid fa-truck-fast icon-er"></i> ER Queue</a>
+    </div>
+
+    <div class="main">
+        <div class="navbar">
+            <h3>Operating Rooms (OR) Dashboard</h3>
+        </div>
+
+        <div class="op-cards">
+            <div class="op-card total">
+                <i class="fa-solid fa-clipboard-list op-icon"></i>
+                <div class="op-info">
+                    <h4>Total Scheduled</h4>
+                    <p id="totalOps">0</p>
+                </div>
+            </div>
+            <div class="op-card active">
+                <i class="fa-solid fa-heart-pulse op-icon"></i>
+                <div class="op-info">
+                    <h4>In Progress (Live)</h4>
+                    <p id="activeOps">0</p>
+                </div>
+            </div>
+            <div class="op-card completed">
+                <i class="fa-solid fa-check-circle op-icon"></i>
+                <div class="op-info">
+                    <h4>Successful Surgeries</h4>
+                    <p id="completedOps">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="top-bar">
+            <button class="add-btn" onclick="window.location.href='add-operation.html'">
+                <i class="fa-solid fa-plus"></i> Schedule Operation
+            </button>
+            <input type="text" id="searchInput" placeholder="Search patient or surgeon...">
+        </div>
+
+        <table id="opTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Patient</th>
+                    <th>Operation Name</th>
+                    <th>Surgeon</th>
+                    <th>Room</th>
+                    <th>Date & Time</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <div id="pagination" style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;"></div>
+
+        <div id="emptyState" style="display: none; text-align: center; margin-top: 60px;">
+            <i class="fa-solid fa-bed" style="font-size: 70px; color: #dcdcdc; margin-bottom: 15px;"></i>
+            <h3 style="color: #555;">No Operations Scheduled</h3>
+            <p style="color: #888; font-size: 14px; margin-bottom: 20px;">The operating rooms are currently available.
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/operations.js"></script>
+
+</body>
+
+</html>

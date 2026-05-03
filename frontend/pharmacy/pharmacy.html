@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Pharmacy Inventory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/patients.css">
+    <link rel="stylesheet" href="../assets/css/pharmacy.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/auth.js"></script>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2 class="logo">Hospital</h2>
+        <a href="../dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="../patients/patients.html"><i class="fa-solid fa-user icon-patient"></i> Patients</a>
+        <a href="../doctors/doctors.html"><i class="fa-solid fa-user-doctor icon-doctor"></i> Doctors</a>
+        <a href="../appointments/appointments.html"><i class="fa-solid fa-calendar-check icon-appointment"></i>
+            Appointments</a>
+        <a href="../billing/billing.html"><i class="fa-solid fa-credit-card icon-billing"></i> Billing</a>
+        <a href="#" class="active"><i class="fa-solid fa-pills icon-pharmacy"></i> Pharmacy</a>
+        <a href="../laboratory/laboratory.html"><i class="fa-solid fa-flask icon-lab"></i> Laboratory</a>
+        <a href="../operations/operations.html"><i class="fa-solid fa-bed-pulse icon-operation"></i> Operations</a>
+        <a href="../bloodbank/bloodbank.html" id="bloodLink">
+            <i class="fa-solid fa-droplet icon-blood"></i> Blood Bank
+        </a>
+        <a href="../ambulance/ambulance.html" class=""><i class="fa-solid fa-truck-medical icon-ambulance"></i>
+            Ambulance</a>
+        <a href="../equipment/equipment.html"><i class="fa-solid fa-screwdriver-wrench icon-equipment"></i>
+            Maintenance</a>
+        <a href="../er/er.html"><i class="fa-solid fa-truck-fast icon-er"></i> ER Queue</a>
+    </div>
+
+    <div class="main">
+        <div class="navbar">
+            <h3>Pharmacy Inventory</h3>
+        </div>
+
+        <div class="pharmacy-cards">
+            <div class="phar-card total">
+                <i class="fa-solid fa-boxes-stacked phar-icon"></i>
+                <div class="phar-info">
+                    <h4>Total Medicines</h4>
+                    <p id="totalMeds">0</p>
+                </div>
+            </div>
+            <div class="phar-card alert">
+                <i class="fa-solid fa-triangle-exclamation phar-icon"></i>
+                <div class="phar-info">
+                    <h4>Low Stock Alerts</h4>
+                    <p id="lowStockMeds">0 Items</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="top-bar">
+            <button class="add-btn" onclick="window.location.href='add-medicine.html'">
+                <i class="fa-solid fa-plus"></i> Add Medicine
+            </button>
+
+            <div style="display: flex; gap: 10px; flex: 1; justify-content: flex-end;">
+                <select id="filterCategory"
+                    style="padding: 10px; border-radius: 20px; border: 1px solid #cbd5e1; outline: none;">
+                    <option value="All">All Categories</option>
+                    <option value="Tablets">Tablets</option>
+                    <option value="Syrup">Syrup</option>
+                    <option value="Injections">Injections</option>
+                    <option value="Ointment">Ointment</option>
+                    <option value="Supplements">Supplements</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="Search medicine name...">
+            </div>
+        </div>
+
+        <table id="pharmacyTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Medicine Name</th>
+                    <th>Category</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Expiry Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <div id="pagination" style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;"></div>
+
+        <div id="emptyState" style="display: none; text-align: center; margin-top: 60px;">
+            <i class="fa-solid fa-box-open" style="font-size: 70px; color: #dcdcdc; margin-bottom: 15px;"></i>
+            <h3 style="color: #555;">Inventory is Empty</h3>
+            <p style="color: #888; font-size: 14px; margin-bottom: 20px;">Start adding medicines to your pharmacy stock.
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/pharmacy.js"></script>
+
+</body>
+
+</html>

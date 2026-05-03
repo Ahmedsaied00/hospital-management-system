@@ -1,0 +1,84 @@
+.main {
+
+    margin-left: 240px;
+    padding: 30px;
+
+}
+
+.page-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+
+}
+
+.form-container {
+
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+
+}
+
+.form-grid {
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+
+}
+
+.form-group {
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+.form-group label {
+
+    margin-bottom: 6px;
+    font-weight: 500;
+
+}
+
+.form-group input,
+.form-group select {
+
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+
+}
+
+.save-btn {
+
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+
+}
+
+.save-btn:hover {
+
+    background: #2563eb;
+
+}
+
+.back-btn {
+
+    background: #64748b;
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+
+}

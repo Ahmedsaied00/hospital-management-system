@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Schedule Operation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/add-patient.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/auth.js"></script>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2 class="logo">Hospital</h2>
+        <a href="../dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="../patients/patients.html"><i class="fa-solid fa-user icon-patient"></i> Patients</a>
+        <a href="../doctors/doctors.html"><i class="fa-solid fa-user-doctor icon-doctor"></i> Doctors</a>
+        <a href="../appointments/appointments.html"><i class="fa-solid fa-calendar-check icon-appointment"></i>
+            Appointments</a>
+        <a href="../billing/billing.html"><i class="fa-solid fa-credit-card icon-billing"></i> Billing</a>
+        <a href="../pharmacy/pharmacy.html"><i class="fa-solid fa-pills icon-pharmacy"></i> Pharmacy</a>
+        <a href="../laboratory/laboratory.html"><i class="fa-solid fa-flask icon-lab"></i> Laboratory</a>
+        <a href="#" class="active"><i class="fa-solid fa-bed-pulse icon-operation"></i> Operations</a>
+    </div>
+
+    <div class="main">
+        <div class="page-header">
+            <h2>Schedule New Operation</h2>
+            <button class="back-btn" onclick="window.location.href='operations.html'">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+        </div>
+
+        <div class="form-container">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Select Patient</label>
+                    <select id="opPatient">
+                        <option value="">-- Loading Patients... --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Lead Surgeon (Doctor)</label>
+                    <select id="opDoctor">
+                        <option value="">-- Loading Surgeons... --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Operation Name</label>
+                    <input type="text" id="opName" placeholder="e.g., Appendectomy (استئصال الزائدة)">
+                </div>
+
+                <div class="form-group">
+                    <label>Operating Room (OR)</label>
+                    <select id="opRoom">
+                        <option value="">-- Select Room --</option>
+                        <option value="OR-1">OR-1 (General Surgery)</option>
+                        <option value="OR-2">OR-2 (Cardiology)</option>
+                        <option value="OR-3">OR-3 (Orthopedics)</option>
+                        <option value="OR-4">OR-4 (Emergency)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Operation Date</label>
+                    <input type="date" id="opDate">
+                </div>
+
+                <div class="form-group">
+                    <label>Operation Time</label>
+                    <input type="time" id="opTime">
+                </div>
+
+                <div class="form-group">
+                    <label>Estimated Cost (EGP)</label>
+                    <input type="number" id="opCost" placeholder="e.g., 5000">
+                </div>
+
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Anesthesia / Surgery Notes</label>
+                    <textarea id="opNotes" placeholder="Any special requirements for this operation..."
+                        style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1;"></textarea>
+                </div>
+
+            </div>
+
+            <button class="save-btn" onclick="saveOperation()">
+                <i class="fa-solid fa-heart-pulse"></i> Schedule Operation
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/add-operation.js"></script>
+
+</body>
+
+</html>

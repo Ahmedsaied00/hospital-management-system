@@ -1,0 +1,116 @@
+/* كروت إحصائيات العمليات */
+.op-cards {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.op-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid;
+}
+
+.op-card.total {
+    border-color: #3b82f6;
+}
+
+.op-card.active {
+    border-color: #f59e0b;
+}
+
+.op-card.completed {
+    border-color: #10b981;
+}
+
+.op-icon {
+    font-size: 28px;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.total .op-icon {
+    background: #eff6ff;
+    color: #3b82f6;
+}
+
+.active .op-icon {
+    background: #fef3c7;
+    color: #f59e0b;
+}
+
+.completed .op-icon {
+    background: #dcfce7;
+    color: #10b981;
+}
+
+.op-info h4 {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.op-info p {
+    margin: 5px 0 0;
+    font-size: 22px;
+    font-weight: bold;
+    color: #1e293b;
+}
+
+/* باجات حالة العملية */
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.status-scheduled {
+    background-color: #e0f2fe;
+    color: #075985;
+}
+
+/* أزرق فاتح */
+.status-completed {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+/* أخضر */
+.status-cancelled {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* أحمر */
+
+/* العملية اللي شغالة دلوقتي بنعملها لون مميز */
+.status-inprogress {
+    background-color: #fef3c7;
+    color: #92400e;
+    animation: pulse 2s infinite;
+    /* أنيميشن خفيف ينبه المستخدم */
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}

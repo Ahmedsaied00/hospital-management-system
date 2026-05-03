@@ -1,0 +1,152 @@
+/* ================= ER Priority Queue ================= */
+
+.er-container {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* عمود الطابور */
+.queue-column {
+    flex: 2;
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+/* عمود الإحصائيات أو التعليمات */
+.info-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.patient-card {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 6px solid;
+    transition: all 0.3s ease;
+    animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ألوان الحالات (Code Red, Yellow, Green) */
+.severity-Red {
+    border-left-color: #ef4444;
+    background: #fff5f5;
+}
+
+.severity-Yellow {
+    border-left-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.severity-Green {
+    border-left-color: #10b981;
+    background: #f0fdf4;
+}
+
+/* المريض اللي عليه الدور (أول واحد) بنميزه */
+.patient-card:first-child {
+    transform: scale(1.02);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+    border-width: 8px;
+}
+
+.patient-info h4 {
+    margin: 0 0 5px 0;
+    font-size: 16px;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.patient-info p {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.badge-priority {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.severity-Red .badge-priority {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.severity-Yellow .badge-priority {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.severity-Green .badge-priority {
+    background: #dcfce7;
+    color: #059669;
+}
+
+.btn-treat {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-treat:hover {
+    background: #2563eb;
+}
+
+/* Dark Mode */
+body.dark .queue-column {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+body.dark .patient-card {
+    background: #1e293b;
+    color: #f8fafc;
+}
+
+body.dark .patient-info h4 {
+    color: #f8fafc;
+}
+
+body.dark .severity-Red {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+body.dark .severity-Yellow {
+    background: rgba(245, 158, 11, 0.1);
+}
+
+body.dark .severity-Green {
+    background: rgba(16, 185, 129, 0.1);
+}

@@ -1,0 +1,184 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    background-color: #f8fafc;
+}
+
+/* النص الشمال (الواجهة البصرية) */
+.login-left {
+    flex: 1;
+    background-color: #0f172a;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+}
+
+.login-left .logo-text {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* تنسيق الأيقونة الكبيرة اللي حطيناها مكان الصورة */
+.login-left .big-icon {
+    font-size: 120px;
+    color: #1e293b;
+    /* لون كحلي غامق بيدي شكل مفرغ */
+    margin-bottom: 50px;
+    filter: drop-shadow(0 0 25px rgba(59, 130, 246, 0.4));
+    /* توهج أزرق خفيف */
+    transition: transform 0.3s ease;
+}
+
+.login-left .big-icon:hover {
+    transform: scale(1.05);
+}
+
+.login-left h3 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #f8fafc;
+}
+
+.login-left p {
+    color: #94a3b8;
+    font-size: 16px;
+    max-width: 450px;
+    line-height: 1.6;
+}
+
+/* النص اليمين (الفورم) */
+.login-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    background: #ffffff;
+    padding: 50px 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-box .form-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-box .form-header h2 {
+    color: #0f172a;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.login-box .form-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    color: #334155;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper i {
+    position: absolute;
+    left: 15px;
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 14px 14px 14px 45px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    transition: all 0.3s;
+    background-color: #f8fafc;
+}
+
+.input-wrapper input:focus {
+    border-color: #3b82f6;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.input-wrapper input:focus+i {
+    color: #3b82f6;
+}
+
+.forgot-pass {
+    display: block;
+    text-align: right;
+    color: #3b82f6;
+    font-size: 13px;
+    text-decoration: none;
+    margin-top: -10px;
+    margin-bottom: 20px;
+}
+
+.forgot-pass:hover {
+    text-decoration: underline;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #3b82f6;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.login-btn:hover {
+    background-color: #2563eb;
+    box-shadow: 0 6px 15px rgba(59, 130, 246, 0.4);
+}
+
+/* للموبايلات والشاشات الصغيرة */
+@media (max-width: 768px) {
+    .login-left {
+        display: none;
+    }
+}

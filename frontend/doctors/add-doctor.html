@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Doctor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/add-patient.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/auth.js"></script>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2 class="logo">Hospital</h2>
+        <a href="../dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="../patients/patients.html"><i class="fa-solid fa-user icon-patient"></i> Patients</a>
+        <a href="doctors.html" class="active"><i class="fa-solid fa-user-doctor icon-doctor"></i> Doctors</a>
+        <a href="../appointments/appointments.html"><i class="fa-solid fa-calendar-check icon-appointment"></i>
+            Appointments</a>
+        <a href="../billing/billing.html"><i class="fa-solid fa-credit-card icon-billing"></i> Billing</a>
+        <a href="../pharmacy/pharmacy.html"><i class="fa-solid fa-pills icon-pharmacy"></i> Pharmacy</a>
+        <a href="../laboratory/laboratory.html"><i class="fa-solid fa-flask icon-lab"></i> Laboratory</a>
+        <a href="../operations/operations.html"><i class="fa-solid fa-bed-pulse icon-operation"></i> Operations</a>
+    </div>
+
+    <div class="main">
+        <div class="page-header">
+            <h2 id="pageTitle">Add New Doctor</h2>
+            <button class="back-btn" onclick="goBack()">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+        </div>
+
+        <div class="form-container">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Doctor Name</label>
+                    <input type="text" id="name" placeholder="e.g., Dr. Ahmed Ali">
+                </div>
+
+                <div class="form-group">
+                    <label>Specialization</label>
+                    <select id="specialization">
+                        <option value="">Select Specialization</option>
+                        <option value="Cardiology">Cardiology (قلب)</option>
+                        <option value="Surgery">Surgery (جراحة)</option>
+                        <option value="Pediatrics">Pediatrics (أطفال)</option>
+                        <option value="Orthopedics">Orthopedics (عظام)</option>
+                        <option value="Ophthalmology">Ophthalmology (رمد)</option>
+                        <option value="Dentistry">Dentistry (أسنان)</option>
+                        <option value="Neurology">Neurology (مخ وأعصاب)</option>
+                        <option value="Dermatology">Dermatology (جلدية)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="phone" placeholder="11 Digits">
+                </div>
+
+                <div class="form-group">
+                    <label>Room / Clinic Number</label>
+                    <input type="text" id="room" placeholder="e.g., 101">
+                </div>
+
+                <div class="form-group">
+                    <label>Working Days</label>
+                    <select id="days">
+                        <option value="">Select Working Days</option>
+                        <option value="Everyday">Everyday (كل الأيام)</option>
+                        <option value="Sat, Mon, Wed">Sat, Mon, Wed (سبت، إثنين، أربعاء)</option>
+                        <option value="Sun, Tue, Thu">Sun, Tue, Thu (أحد، ثلاثاء، خميس)</option>
+                        <option value="Mon - Fri">Monday - Friday (من الإثنين للجمعة)</option>
+                        <option value="Weekends Only">Weekends Only (عطلات نهاية الأسبوع)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Working Hours</label>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input type="time" id="startTime" title="From Time" style="margin-bottom: 0;">
+                        <span style="font-weight: bold; color: #64748b;">To</span>
+                        <input type="time" id="endTime" title="To Time" style="margin-bottom: 0;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Consultation Fee (EGP)</label>
+                    <input type="number" id="fee" placeholder="e.g., 500">
+                </div>
+
+            </div>
+
+            <button class="save-btn" onclick="saveDoctor()">
+                <i class="fa-solid fa-floppy-disk"></i> Save Doctor
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/add-doctor.js"></script>
+
+</body>
+
+</html>

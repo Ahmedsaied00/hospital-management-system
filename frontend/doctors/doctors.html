@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Doctors</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/doctors.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/auth.js"></script>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2 class="logo">Hospital</h2>
+        <a href="../dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="../patients/patients.html"><i class="fa-solid fa-user icon-patient"></i> Patients</a>
+        <a href="#" class="active"><i class="fa-solid fa-user-doctor icon-doctor"></i> Doctors</a>
+        <a href="../appointments/appointments.html"><i class="fa-solid fa-calendar-check icon-appointment"></i>
+            Appointments</a>
+        <a href="../billing/billing.html"><i class="fa-solid fa-credit-card icon-billing"></i> Billing</a>
+        <a href="../pharmacy/pharmacy.html"><i class="fa-solid fa-pills icon-pharmacy"></i> Pharmacy</a>
+        <a href="../laboratory/laboratory.html"><i class="fa-solid fa-flask icon-lab"></i> Laboratory</a>
+        <a href="../operations/operations.html"><i class="fa-solid fa-bed-pulse icon-operation"></i> Operations</a>
+        <a href="../bloodbank/bloodbank.html" id="bloodLink">
+            <i class="fa-solid fa-droplet icon-blood"></i> Blood Bank
+        </a>
+        <a href="../ambulance/ambulance.html" class=""><i class="fa-solid fa-truck-medical icon-ambulance"></i>
+            Ambulance</a>
+        <a href="../equipment/equipment.html"><i class="fa-solid fa-screwdriver-wrench icon-equipment"></i>
+            Maintenance</a>
+        <a href="../er/er.html"><i class="fa-solid fa-truck-fast icon-er"></i> ER Queue</a>
+    </div>
+
+    <div class="main">
+        <div class="navbar">
+            <h3>Doctors Management</h3>
+        </div>
+
+        <div class="stats-cards">
+            <div class="stat-card">
+                <i class="fa-solid fa-user-doctor"></i>
+                <div class="stat-info">
+                    <h4>Total Doctors</h4>
+                    <p id="totalDoctorsCount">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-star-of-life"></i>
+                <div class="stat-info">
+                    <h4>Top Specialization</h4>
+                    <p id="topSpecialization">-</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="top-bar">
+            <button class="add-btn" onclick="window.location.href='add-doctor.html'">
+                <i class="fa-solid fa-plus"></i> Add Doctor
+            </button>
+
+            <div style="display: flex; gap: 10px;">
+                <select id="filterSpecialization" class="filter-select">
+                    <option value="All">All Specializations</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Surgery">Surgery</option>
+                    <option value="Pediatrics">Pediatrics</option>
+                    <option value="Orthopedics">Orthopedics</option>
+                    <option value="Ophthalmology">Ophthalmology</option>
+                    <option value="Dentistry">Dentistry</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="Search by name or phone...">
+            </div>
+        </div>
+
+        <table id="doctorsTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th><i class="fa-solid fa-user-doctor"></i> Name</th>
+                    <th><i class="fa-solid fa-stethoscope"></i> Specialization</th>
+                    <th><i class="fa-solid fa-phone"></i> Phone</th>
+                    <th>Room</th>
+                    <th>Working Days</th>
+                    <th>Fee (EGP)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <div id="pagination"></div>
+
+        <div id="emptyState" style="display: none; text-align: center; margin-top: 60px;">
+            <i class="fa-solid fa-user-doctor" style="font-size: 70px; color: #dcdcdc; margin-bottom: 15px;"></i>
+            <h3 style="color: #555; margin-bottom: 5px;">No Doctors Found</h3>
+            <p style="color: #888; font-size: 14px; margin-bottom: 20px;">Your hospital needs some heroes. Add a doctor
+                to get started.</p>
+            <button class="add-btn" onclick="window.location.href='add-doctor.html'"
+                style="padding: 12px 25px; font-size: 15px;">
+                <i class="fa-solid fa-plus"></i> Add First Doctor
+            </button>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/doctors.js"></script>
+
+</body>
+
+</html>

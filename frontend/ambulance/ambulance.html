@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ambulance Dispatch - Hospital</title>
+    <script src="../assets/js/auth.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/ambulance.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2 class="logo">Hospital</h2>
+        <a href="../dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="../patients/patients.html"><i class="fa-solid fa-user icon-patient"></i> Patients</a>
+        <a href="../doctors/doctors.html"><i class="fa-solid fa-user-doctor icon-doctor"></i> Doctors</a>
+        <a href="../appointments/appointments.html"><i class="fa-solid fa-calendar-check icon-appointment"></i>
+            Appointments</a>
+        <a href="../billing/billing.html"><i class="fa-solid fa-credit-card icon-billing"></i> Billing</a>
+        <a href="../pharmacy/pharmacy.html"><i class="fa-solid fa-pills icon-pharmacy"></i> Pharmacy</a>
+        <a href="../laboratory/laboratory.html"><i class="fa-solid fa-flask icon-lab"></i> Laboratory</a>
+        <a href="../operations/operations.html"><i class="fa-solid fa-bed-pulse icon-operation"></i> Operations</a>
+        <a href="../bloodbank/bloodbank.html"><i class="fa-solid fa-droplet icon-blood"></i> Blood Bank</a>
+        <a href="#" class="active"><i class="fa-solid fa-truck-medical icon-ambulance"></i> Ambulance</a>
+        <a href="../equipment/equipment.html"><i class="fa-solid fa-screwdriver-wrench icon-equipment"></i>
+            Maintenance</a>
+        <a href="../er/er.html"><i class="fa-solid fa-truck-fast icon-er"></i> ER Queue</a>
+    </div>
+
+    <div class="main">
+        <div class="navbar">
+            <h3>Ambulance Fleet 🚑</h3>
+            <div class="nav-right">
+                <button id="darkModeToggle" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+                <div class="profile-area">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="profile-img">
+                    <div class="user-info"><span id="loggedUserName" class="user-name">Admin</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="top-bar"
+            style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+            <button onclick="addAmbulance()"
+                style="background: #f97316; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                <i class="fa-solid fa-plus"></i> Add Vehicle
+            </button>
+            <button onclick="calculateRoute()"
+                style="background: #8b5cf6; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; margin-left: 10px;">
+                <i class="fa-solid fa-route"></i> Smart GPS Route
+            </button>
+            <input type="text" id="searchInput" placeholder="Search driver or plate..."
+                style="padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; width: 280px; outline: none;">
+        </div>
+
+        <div class="ambulance-grid" id="ambulanceContainer"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/ambulance.js"></script>
+</body>
+
+</html>
